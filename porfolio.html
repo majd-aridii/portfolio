@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>majd.webify | Web Designer Portfolio</title>
+  <style>
+    :root {
+      --bg: #07111f;
+      --bg-soft: #0d1b2d;
+      --card: rgba(255, 255, 255, 0.06);
+      --card-strong: rgba(255, 255, 255, 0.09);
+      --text: #f5f7fb;
+      --muted: #9eb0c7;
+      --line: rgba(255, 255, 255, 0.1);
+      --primary: #5b7cff;
+      --primary-2: #7b5cff;
+      --accent: #8fd3ff;
+      --success: #88f2bf;
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
+      --radius: 24px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(91, 124, 255, 0.22), transparent 32%),
+        radial-gradient(circle at top right, rgba(123, 92, 255, 0.18), transparent 28%),
+        linear-gradient(180deg, #050c16 0%, #07111f 100%);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 38px 38px;
+      mask-image: linear-gradient(180deg, rgba(255,255,255,0.28), transparent 75%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 17, 31, 0.72);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      box-shadow: 0 10px 24px rgba(91, 124, 255, 0.35);
+      font-size: 18px;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 18px;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 15px;
+      transition: 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-weight: 800;
+      transition: 0.2s ease;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      color: white;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      box-shadow: 0 16px 34px rgba(91, 124, 255, 0.28);
+    }
+
+    .btn-secondary {
+      border-color: var(--line);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+    }
+
+    .hero {
+      position: relative;
+      padding: 84px 0 40px;
+    }
+
+    .hero-wrap {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      max-width: 700px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(143, 211, 255, 0.09);
+      color: var(--accent);
+      border: 1px solid rgba(143, 211, 255, 0.18);
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 1.03;
+      letter-spacing: -1.6px;
+      margin-bottom: 18px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #ffffff 0%, #b5c9ff 45%, #8fd3ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-copy p {
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 60ch;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .hero-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-points span {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--line);
+      color: #d7e3f3;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .hero-card {
+      position: relative;
+      padding: 24px;
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: auto -20% -35% auto;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(91, 124, 255, 0.35), transparent 70%);
+    }
+
+    .dashboard-window {
+      position: relative;
+      z-index: 1;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #0b1627;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .window-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      background: #0e1b2f;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.26);
+    }
+
+    .window-body {
+      padding: 18px;
+    }
+
+    .mini-hero {
+      padding: 20px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(91,124,255,0.18), rgba(123,92,255,0.14));
+      border: 1px solid rgba(255,255,255,0.06);
+      margin-bottom: 16px;
+    }
+
+    .mini-hero h3 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .mini-hero p {
+      color: #bfd0e5;
+      font-size: 14px;
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .mini-card {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .mini-card strong {
+      display: block;
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+
+    .mini-card span {
+      color: #b7c6db;
+      font-size: 13px;
+    }
+
+    .section {
+      padding: 44px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 26px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 62ch;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .project-card {
+      border-radius: 26px;
+      overflow: hidden;
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      transition: 0.22s ease;
+      backdrop-filter: blur(8px);
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      background: var(--card-strong);
+    }
+
+    .project-visual {
+      position: relative;
+      aspect-ratio: 16 / 11;
+      overflow: hidden;
+      padding: 18px;
+      background: linear-gradient(135deg, rgba(91,124,255,0.18), rgba(143,211,255,0.08));
+      border-bottom: 1px solid var(--line);
+    }
+
+    .project-screen {
+      height: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #091422;
+      border: 1px solid rgba(255,255,255,0.08);
+      display: grid;
+      grid-template-rows: auto 1fr;
+    }
+
+    .project-bars {
+      display: flex;
+      gap: 6px;
+      padding: 12px 14px;
+      background: #0e1c30;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .project-body {
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .line {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.1);
+    }
+
+    .line.large { width: 76%; height: 16px; }
+    .line.mid { width: 56%; }
+    .line.short { width: 38%; }
+
+    .cards-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .cards-row div {
+      height: 60px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(91,124,255,0.22), rgba(255,255,255,0.04));
+    }
+
+    .project-content {
+      padding: 22px;
+    }
+
+    .tag-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #ccdaec;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .project-content h3 {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .project-content p {
+      color: var(--muted);
+      margin-bottom: 18px;
+      font-size: 15px;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      padding: 26px;
+      backdrop-filter: blur(8px);
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .stats-grid,
+    .services-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+      margin-top: 20px;
+    }
+
+    .stat-card,
+    .service-card {
+      padding: 18px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 28px;
+      margin-bottom: 6px;
+      color: white;
+    }
+
+    .stat-card span,
+    .service-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .service-card {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .service-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(91,124,255,0.22), rgba(123,92,255,0.18));
+      font-weight: 800;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .service-card h3 {
+      margin-bottom: 6px;
+      font-size: 20px;
+    }
+
+    .contact-box {
+      text-align: center;
+      padding: 34px;
+      background: linear-gradient(135deg, rgba(91,124,255,0.2), rgba(123,92,255,0.18));
+      border-radius: 28px;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: var(--shadow);
+    }
+
+    .contact-box h2 {
+      font-size: clamp(30px, 4vw, 52px);
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .contact-box p {
+      color: #d2dded;
+      max-width: 60ch;
+      margin: 0 auto 24px;
+    }
+
+    .contact-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      padding: 26px 0 42px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1020px) {
+      .hero-wrap,
+      .projects-grid,
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .nav-inner,
+      .nav-links,
+      .stats-grid {
+        flex-direction: column;
+        align-items: flex-start;
+        grid-template-columns: 1fr;
+      }
+
+      .projects-grid,
+      .mini-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 32px 0;
+      }
+
+      .hero {
+        padding-top: 48px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      h1 {
+        font-size: 42px;
+      }
+
+      .hero-copy p,
+      .section-head p,
+      .project-content p,
+      .about-text p {
+        font-size: 15px;
+      }
+
+      .project-content,
+      .panel,
+      .contact-box,
+      .hero-card {
+        padding: 20px;
+      }
+
+      .cards-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+	
+	.brand-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <img src="images/logo.jpeg" class="brand-logo" alt="majd.webify logo">
+        <div class="brand-text">
+          <strong>majd.webify</strong>
+          <span>Web Design</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="btn btn-primary">Let’s Work</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="container hero-wrap">
+      <div class="hero-copy reveal">
+        <div class="eyebrow">Websites built to look premium and convert better</div>
+        <h1>I design <span class="gradient-text">modern websites</span> that help businesses win more customers.</h1>
+        <p>
+          I create landing pages, business websites, and e-commerce experiences with clean design, mobile responsiveness, and a strong focus on clarity, trust, and conversions.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">View My Work</a>
+          <a href="#contact" class="btn btn-secondary">Contact on WhatsApp</a>
+        </div>
+
+        <div class="hero-points">
+          <span>Responsive Design</span>
+          <span>Modern UI</span>
+          <span>Fast Loading</span>
+          <span>Conversion Focused</span>
+        </div>
+      </div>
+
+      <div class="hero-card reveal">
+        <div class="dashboard-window">
+          <div class="window-top">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+          <div class="window-body">
+            <div class="mini-hero">
+              <h3>Professional Digital Presence</h3>
+              <p>Clean web design for brands that want to stand out and get results.</p>
+            </div>
+            <div class="mini-grid">
+              <div class="mini-card">
+                <strong>3+</strong>
+                <span>Portfolio concepts ready to show</span>
+              </div>
+              <div class="mini-card">
+                <strong>100%</strong>
+                <span>Mobile-first responsive layouts</span>
+              </div>
+              <div class="mini-card">
+                <strong>UI</strong>
+                <span>Modern landing page design style</span>
+              </div>
+              <div class="mini-card">
+                <strong>Fast</strong>
+                <span>Simple, clean front-end structure</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <h2>Selected Projects</h2>
+          <p>These projects show the kind of websites I can build for businesses that need a stronger online presence.</p>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card reveal">
+          <div class="project-visual">
+            <img src="images/qr-menu.png" alt="QR Menu Website">
+          </div>
+          <div class="project-content">
+            <div class="tag-row">
+              <span class="tag">Restaurant</span>
+              <span class="tag">QR Menu</span>
+              <span class="tag">Mobile Friendly</span>
+            </div>
+            <h3>Digital QR Menu</h3>
+            <p>A clean restaurant interface designed for customers to browse menu items quickly on mobile after scanning a QR code.</p>
+            <div class="project-links">
+              <a href="#contact" class="btn btn-secondary">Use This Style</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-visual">
+            <img src="images/realestate.png" alt="Real Estate">
+          </div>
+          <div class="project-content">
+            <div class="tag-row">
+              <span class="tag">Real Estate</span>
+              <span class="tag">Luxury Style</span>
+              <span class="tag">Lead Generation</span>
+            </div>
+            <h3>Real Estate Landing Page</h3>
+            <p>A premium property website concept with a strong hero section, featured listings, and a clear consultation call to action.</p>
+            <div class="project-links">
+              <a href="#contact" class="btn btn-secondary">Build Similar Site</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-visual">
+		  <img src="images/aridii.png" alt="E-Commerence Website">
+          </div>
+          <div class="project-content">
+            <div class="tag-row">
+              <span class="tag">Business</span>
+              <span class="tag">Landing Page</span>
+              <span class="tag">Modern UI</span>
+            </div>
+            <h3>Business Website Concept</h3>
+            <p>A conversion-focused landing page structure built to present services clearly, build trust fast, and guide users to contact.</p>
+            <div class="project-links">
+              <a href="#contact" class="btn btn-secondary">Request a Website</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="container split-grid">
+      <div class="panel about-text reveal">
+        <div class="section-head" style="margin-bottom: 12px;">
+          <div>
+            <h2>What I Offer</h2>
+          </div>
+        </div>
+        <p>
+          I help small businesses and personal brands get a more professional online presence with websites that are visually strong, easy to use, and designed to support business growth.
+        </p>
+        <p>
+          My focus is on modern front-end design using HTML, CSS, and JavaScript with layouts that feel premium, structured, and ready for real clients.
+        </p>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <strong>Landing</strong>
+            <span>Pages built for promotion and lead generation</span>
+          </div>
+          <div class="stat-card">
+            <strong>Business</strong>
+            <span>Sites that present services with clarity and trust</span>
+          </div>
+          <div class="stat-card">
+            <strong>E-com</strong>
+            <span>Storefront concepts with modern product layouts</span>
+          </div>
+          <div class="stat-card">
+            <strong>Mobile</strong>
+            <span>Responsive design across phones, tablets, and desktops</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel reveal">
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-icon">01</div>
+            <div>
+              <h3>Landing Pages</h3>
+              <p>High-impact sections, strong call to actions, and modern layouts for campaigns, services, or product launches.</p>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">02</div>
+            <div>
+              <h3>Business Websites</h3>
+              <p>Professional websites for restaurants, real estate brands, agencies, local businesses, and service providers.</p>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">03</div>
+            <div>
+              <h3>E-commerce Design</h3>
+              <p>Clean storefront interfaces that help products look more premium and easier to browse.</p>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">04</div>
+            <div>
+              <h3>UI Refresh</h3>
+              <p>Redesign outdated pages into polished, modern experiences that feel stronger and more credible.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="container">
+      <div class="panel reveal">
+        <div class="section-head">
+          <div>
+            <h2>About majd.webify</h2>
+            <p>A personal brand focused on building modern websites that help businesses look more professional online.</p>
+          </div>
+        </div>
+        <div class="split-grid" style="grid-template-columns: 1fr 1fr;">
+          <div class="about-text">
+            <p>
+              I am building majd.webify as a web design brand focused on clean UI, structured landing pages, and business websites that are designed to attract attention and create trust.
+            </p>
+            <p>
+              My goal is simple: turn ideas into polished websites that look strong on social media, work well on mobile, and give potential clients a better first impression.
+            </p>
+          </div>
+          <div class="about-text">
+            <p>
+              This portfolio is the foundation of that brand. It highlights the design direction, niche focus, and type of work I can offer to restaurants, real estate businesses, online sellers, and service-based brands.
+            </p>
+            <p>
+              As I complete more work, this portfolio can grow into a stronger case-study website with live previews, testimonials, and project breakdowns.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="contact-box reveal">
+        <h2>Need a website that looks professional and gets attention?</h2>
+        <p>
+          Let’s build a landing page, business website, or e-commerce design that matches your brand and helps you turn visitors into customers.
+        </p>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="https://wa.me/96171450495" target="_blank" rel="noopener noreferrer">WhatsApp Me</a>
+          <a class="btn btn-secondary" href="https://instagram.com/majd.webify" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 majd.webify. All rights reserved.</div>
+      <div>Web Design • Landing Pages • Business Websites</div>
+    </div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
